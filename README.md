@@ -1,5 +1,3 @@
-
-
 \# 1110 Non-Overlapping Mealy FSM Sequence Detector
 
 
@@ -283,6 +281,4 @@ The following input sequences can be used to verify the FSM:
 
 
 \*\*Project:\*\* Digital Design – Mealy FSM Sequence Detector
-
-
 
