@@ -1,3 +1,5 @@
+
+
 \# 1110 Non-Overlapping Mealy FSM Sequence Detector
 
 
@@ -34,7 +36,7 @@ This project implements a serial sequence detector using a Mealy FSM. The circui
 
 | State | Encoding | Description |
 
-|---|---|---|
+|-------|----------|-------------|
 
 | S0 | 00 | Initial state; no matching bits |
 
@@ -100,7 +102,7 @@ The output becomes `1` when the FSM is in state S3 and receives input `0`, compl
 
 | Present State | Q1 | Q0 | Input (X) | Next State | D1 | D0 | Output (Y) |
 
-|---|---:|---:|---:|---|---:|---:|---:|
+|---------------|----|----|-----------|------------|----|----|------------|
 
 | S0 | 0 | 0 | 0 | S0 | 0 | 0 | 0 |
 
@@ -158,6 +160,8 @@ Y = Q1 Q0 X'
 
 Where:
 
+
+
 \- `Q1`, `Q0` are the present-state bits.
 
 \- `D1`, `D0` are the next-state bits.
@@ -202,6 +206,8 @@ The FSM detects `1110` twice and generates an output pulse for each detection.
 
 The design uses:
 
+
+
 \- A sequential block to update the present state on the rising edge of the clock.
 
 \- An asynchronous reset to initialise the FSM to S0.
@@ -222,7 +228,7 @@ The following input sequences can be used to verify the FSM:
 
 | Input Sequence | Expected Detection Count |
 
-|---|---:|
+|----------------|--------------------------|
 
 | `1110` | 1 |
 
@@ -277,4 +283,6 @@ The following input sequences can be used to verify the FSM:
 
 
 \*\*Project:\*\* Digital Design – Mealy FSM Sequence Detector
+
+
 
