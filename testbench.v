@@ -7,7 +7,6 @@ reg rst_n;
 reg in_bit;
 wire Y;
 
-// Instantiate sequence detector
 sequence_detector uut (
     .clk(clk),
     .rst_n(rst_n),
@@ -15,42 +14,35 @@ sequence_detector uut (
     .Y(Y)
 );
 
-// Clock generation (10 ns period)
 always #5 clk = ~clk;
 
-// Test sequence
 initial begin
-
-    // Initialize signals
     clk = 0;
     rst_n = 0;
     in_bit = 0;
 
     // Reset
-    #10;
+    #12;
     rst_n = 1;
 
-    // Apply input sequence
-    #10 in_bit = 1;
-    #10 in_bit = 0;
-    #10 in_bit = 1;
-    #10 in_bit = 1;
-    #10 in_bit = 0;
-    #10 in_bit = 1;
+    // Apply 1110
+    @(negedge clk) in_bit = 1;
+    @(negedge clk) in_bit = 1;
+    @(negedge clk) in_bit = 1;
+    @(negedge clk) in_bit = 0;
 
-    #20;
+    // Additional idle cycles
+    @(negedge clk) in_bit = 0;
 
+    #10;
     $finish;
-
 end
 
-// Monitor signals
 initial begin
-    $monitor("Time=%0t | clk=%b | rst_n=%b | in_bit=%b | Y=%b",
-              $time, clk, rst_n, in_bit, Y);
+    $monitor("Time=%0t | clk=%b | rst_n=%b | in_bit=%b | Q1=%b | Q0=%b | Y=%b",
+             $time, clk, rst_n, in_bit, uut.Q1, uut.Q0, Y);
 end
 
-// Generate waveform file
 initial begin
     $dumpfile("simulation/waveform.vcd");
     $dumpvars(0, testbench);
