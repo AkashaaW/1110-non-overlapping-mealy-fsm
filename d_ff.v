@@ -12,3 +12,4 @@ always @(posedge clk or negedge rst_n) begin
         q <= d;
     end
 end
+endmodule

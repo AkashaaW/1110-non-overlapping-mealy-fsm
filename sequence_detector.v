@@ -6,7 +6,7 @@ module sequence_detector (
 
 );
 
-reg D0,D1;
+wire D0,D1;
 wire Q0,Q1,w1,w2,w3;
 
 d_ff F0(
