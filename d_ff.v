@@ -5,8 +5,8 @@ module d_ff(
     output reg q
 );
 
-always @(posedge clk or posedge rst_n) begin
-    if (rst_n) begin
+always @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
         q <= 1'b0;
     end else begin
         q <= d;
